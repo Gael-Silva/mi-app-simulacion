@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación App Android</title>
+    <style>
+        /* ESTILOS: Esto hace que parezca un celular */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2c3e50;
+        }
+
+        .phone-frame {
+            background: #ffffff;
+            width: 320px;
+            height: 580px;
+            border: 12px solid #1a1a1a;
+            border-radius: 35px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .screen {
+            padding: 25px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Clase mágica para ocultar pantallas */
+        .hidden { display: none !important; }
+
+        h1 { color: #333; font-size: 24px; margin-bottom: 20px; }
+        p { color: #666; margin-bottom: 30px; }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 95%;
+            padding: 14px;
+            margin: 10px 0;
+            background-color: #6200EE; /* Color típico de Android Material */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #3700B3; }
+
+        .btn-regresar { background-color: #757575; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        
+        <div id="pantalla-login" class="screen">
+            <h1>Bienvenido</h1>
+            <input type="text" id="input-user" placeholder="Nombre de usuario">
+            <input type="password" id="input-pass" placeholder="Contraseña">
+            <button onclick="intentarLogin()">INGRESAR</button>
+          
+        </div>
+
+        <div id="pantalla-menu" class="screen hidden">
+            <h1>Menú Principal</h1>
+            <button onclick="irADetalle('Opción 1')">Opción 1</button>
+            <button onclick="irADetalle('Segunda opción')">Segunda opción</button>
+            <button onclick="irADetalle('Sección III')">Sección III</button>
+        </div>
+
+        <div id="pantalla-detalle" class="screen hidden">
+            <h1 id="titulo-pantalla">Nombre Pantalla</h1>
+            <p>Usuario activo:</p>
+            <h2 id="nombre-usuario-display" style="color: #6200EE;"></h2>
+            <button class="btn-regresar" onclick="volverAMenu()">← REGRESAR</button>
+        </div>
+
+    </div>
+
+    <script>
+        let usuarioActual = "";
+
+        function mostrarSolo(idPantalla) {
+            // Oculta todas las pantallas
+            document.getElementById('pantalla-login').classList.add('hidden');
+            document.getElementById('pantalla-menu').classList.add('hidden');
+            document.getElementById('pantalla-detalle').classList.add('hidden');
+            
+            // Muestra solo la que necesitamos
+            document.getElementById(idPantalla).classList.remove('hidden');
+        }
+
+        function intentarLogin() {
+            const user = document.getElementById('input-user').value;
+            const pass = document.getElementById('input-pass').value;
+
+            if (user === "admin" && pass === "1234") {
+                usuarioActual = user;
+                mostrarSolo('pantalla-menu');
+            } else {
+                alert("Usuario o contraseña incorrectos");
+            }
+        }
+
+        function irADetalle(titulo) {
+            document.getElementById('titulo-pantalla').innerText = titulo;
+            document.getElementById('nombre-usuario-display').innerText = usuarioActual;
+            mostrarSolo('pantalla-detalle');
+        }
+
+        function volverAMenu() {
+            mostrarSolo('pantalla-menu');
+        }
+    </script>
+</body>
+</html>
